@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 360" width="760" height="360" role="img" aria-label="Node.js Password Hashing Latency Comparison">
+  <defs>
+    <style>
+      .bg { fill: #0d1117; rx: 12; }
+      .title { font: 600 18px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #f0f6fc; }
+      .subtitle { font: 400 12px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #8b949e; }
+      .axis-label { font: 500 13px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #c9d1d9; }
+      .tick { font: 400 11px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #8b949e; }
+      .value { font: 600 12px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #f0f6fc; }
+      .mem-tag { font: 400 11px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #8b949e; }
+      .grid { stroke: #21262d; stroke-width: 1; }
+      .axis { stroke: #30363d; stroke-width: 1.5; }
+    </style>
+  </defs>
+
+  <rect class="bg" width="760" height="360" />
+
+  <text x="32" y="38" class="title">Password Hashing Latency (Median ms — Lower = Faster, Higher = Harder to Brute-Force)</text>
+  <text x="32" y="58" class="subtitle">Node.js v22.23.5 · 10 runs + 1 warmup · OWASP-aligned parameters</text>
+
+  <!-- Vertical gridlines (x=190 to x=670 => 480px represents 350ms => 1.3714 px/ms) -->
+  <line x1="190" y1="84" x2="190" y2="300" class="axis" />
+  <line x1="327" y1="84" x2="327" y2="300" class="grid" />
+  <line x1="464" y1="84" x2="464" y2="300" class="grid" />
+  <line x1="601" y1="84" x2="601" y2="300" class="grid" />
+  <line x1="670" y1="84" x2="670" y2="300" class="grid" />
+
+  <!-- X-axis ticks -->
+  <text x="190" y="322" text-anchor="middle" class="tick">0 ms</text>
+  <text x="327" y="322" text-anchor="middle" class="tick">100 ms</text>
+  <text x="464" y="322" text-anchor="middle" class="tick">200 ms</text>
+  <text x="601" y="322" text-anchor="middle" class="tick">300 ms</text>
+  <text x="670" y="322" text-anchor="middle" class="tick">350 ms</text>
+
+  <!-- scrypt: 54.81 ms => 75px -->
+  <text x="178" y="114" text-anchor="end" class="axis-label">scrypt</text>
+  <text x="178" y="130" text-anchor="end" class="mem-tag">16 MiB native</text>
+  <rect x="190" y="96" width="75" height="34" rx="5" fill="#58a6ff" />
+  <text x="275" y="118" class="value">54.8 ms</text>
+
+  <!-- PBKDF2-SHA512: 171.50 ms => 235px -->
+  <text x="178" y="168" text-anchor="end" class="axis-label">PBKDF2-SHA512</text>
+  <text x="178" y="184" text-anchor="end" class="mem-tag">&lt; 1 KiB (CPU-only)</text>
+  <rect x="190" y="150" width="235" height="34" rx="5" fill="#d29922" />
+  <text x="435" y="172" class="value">171.5 ms</text>
+
+  <!-- Argon2id: 260.30 ms => 357px -->
+  <text x="178" y="222" text-anchor="end" class="axis-label">Argon2id</text>
+  <text x="178" y="238" text-anchor="end" class="mem-tag">64 MiB (memory-hard)</text>
+  <rect x="190" y="204" width="357" height="34" rx="5" fill="#3fb950" />
+  <text x="557" y="226" class="value">260.3 ms</text>
+
+  <!-- bcrypt: 308.09 ms => 423px -->
+  <text x="178" y="276" text-anchor="end" class="axis-label">bcrypt (cost 12)</text>
+  <text x="178" y="292" text-anchor="end" class="mem-tag">4 KiB Blowfish</text>
+  <rect x="190" y="258" width="423" height="34" rx="5" fill="#a371f7" />
+  <text x="623" y="280" class="value">308.1 ms</text>
+</svg>

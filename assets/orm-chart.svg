@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 400" width="760" height="400" role="img" aria-label="PostgreSQL ORM Median CRUD Latency Comparison">
+  <defs>
+    <style>
+      .bg { fill: #0d1117; rx: 12; }
+      .title { font: 600 18px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #f0f6fc; }
+      .subtitle { font: 400 12px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #8b949e; }
+      .axis-label { font: 600 13px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #c9d1d9; }
+      .tick { font: 400 11px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #8b949e; }
+      .value { font: 600 10.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #f0f6fc; }
+      .legend { font: 500 12px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #c9d1d9; }
+      .grid { stroke: #21262d; stroke-width: 1; }
+      .axis { stroke: #30363d; stroke-width: 1.5; }
+    </style>
+  </defs>
+
+  <rect class="bg" width="760" height="400" />
+
+  <text x="32" y="38" class="title">PostgreSQL CRUD Latency by Driver (Median ms — Lower is Faster)</text>
+  <text x="32" y="58" class="subtitle">Node.js v22.23.5 · PostgreSQL 16 (Docker) · 50 runs + 3 warmups per driver</text>
+
+  <!-- Legend -->
+  <rect x="32" y="76" width="12" height="12" rx="3" fill="#58a6ff" />
+  <text x="50" y="86" class="legend">pg (raw SQL)</text>
+  <rect x="155" y="76" width="12" height="12" rx="3" fill="#3fb950" />
+  <text x="173" y="86" class="legend">Knex.js</text>
+  <rect x="250" y="76" width="12" height="12" rx="3" fill="#a371f7" />
+  <text x="268" y="86" class="legend">Prisma</text>
+  <rect x="340" y="76" width="12" height="12" rx="3" fill="#d29922" />
+  <text x="358" y="86" class="legend">Sequelize</text>
+
+  <!-- Horizontal gridlines: y=330 (0 ms) to y=130 (5 ms) => 40 px/ms -->
+  <line x1="68" y1="330" x2="720" y2="330" class="axis" />
+  <line x1="68" y1="290" x2="720" y2="290" class="grid" />
+  <line x1="68" y1="250" x2="720" y2="250" class="grid" />
+  <line x1="68" y1="210" x2="720" y2="210" class="grid" />
+  <line x1="68" y1="170" x2="720" y2="170" class="grid" />
+  <line x1="68" y1="130" x2="720" y2="130" class="grid" />
+
+  <!-- Y-axis ticks -->
+  <text x="58" y="334" text-anchor="end" class="tick">0 ms</text>
+  <text x="58" y="294" text-anchor="end" class="tick">1 ms</text>
+  <text x="58" y="254" text-anchor="end" class="tick">2 ms</text>
+  <text x="58" y="214" text-anchor="end" class="tick">3 ms</text>
+  <text x="58" y="174" text-anchor="end" class="tick">4 ms</text>
+  <text x="58" y="134" text-anchor="end" class="tick">5 ms</text>
+
+  <!-- Group 1: Insert (x=96) -->
+  <!-- pg: 2.99ms (h=120, y=210), knex: 3.23ms (h=129, y=201), prisma: 3.59ms (h=144, y=186), sequelize: 4.24ms (h=170, y=160) -->
+  <rect x="96" y="210" width="26" height="120" rx="4" fill="#58a6ff" />
+  <text x="109" y="204" text-anchor="middle" class="value">2.99</text>
+  <rect x="126" y="201" width="26" height="129" rx="4" fill="#3fb950" />
+  <text x="139" y="195" text-anchor="middle" class="value">3.23</text>
+  <rect x="156" y="186" width="26" height="144" rx="4" fill="#a371f7" />
+  <text x="169" y="180" text-anchor="middle" class="value">3.59</text>
+  <rect x="186" y="160" width="26" height="170" rx="4" fill="#d29922" />
+  <text x="199" y="154" text-anchor="middle" class="value">4.24</text>
+  <text x="154" y="356" text-anchor="middle" class="axis-label">INSERT</text>
+
+  <!-- Group 2: Select (x=256) -->
+  <!-- pg: 0.79ms (h=32, y=298), knex: 0.97ms (h=39, y=291), prisma: 1.64ms (h=66, y=264), sequelize: 1.48ms (h=59, y=271) -->
+  <rect x="256" y="298" width="26" height="32" rx="4" fill="#58a6ff" />
+  <text x="269" y="292" text-anchor="middle" class="value">0.79</text>
+  <rect x="286" y="291" width="26" height="39" rx="4" fill="#3fb950" />
+  <text x="299" y="285" text-anchor="middle" class="value">0.97</text>
+  <rect x="316" y="264" width="26" height="66" rx="4" fill="#a371f7" />
+  <text x="329" y="258" text-anchor="middle" class="value">1.64</text>
+  <rect x="346" y="271" width="26" height="59" rx="4" fill="#d29922" />
+  <text x="359" y="265" text-anchor="middle" class="value">1.48</text>
+  <text x="314" y="356" text-anchor="middle" class="axis-label">SELECT</text>
+
+  <!-- Group 3: Update (x=416) -->
+  <!-- pg: 3.13ms (h=125, y=205), knex: 3.37ms (h=135, y=195), prisma: 4.08ms (h=163, y=167), sequelize: 4.51ms (h=180, y=150) -->
+  <rect x="416" y="205" width="26" height="125" rx="4" fill="#58a6ff" />
+  <text x="429" y="199" text-anchor="middle" class="value">3.13</text>
+  <rect x="446" y="195" width="26" height="135" rx="4" fill="#3fb950" />
+  <text x="459" y="189" text-anchor="middle" class="value">3.37</text>
+  <rect x="476" y="167" width="26" height="163" rx="4" fill="#a371f7" />
+  <text x="489" y="161" text-anchor="middle" class="value">4.08</text>
+  <rect x="506" y="150" width="26" height="180" rx="4" fill="#d29922" />
+  <text x="519" y="144" text-anchor="middle" class="value">4.51</text>
+  <text x="474" y="356" text-anchor="middle" class="axis-label">UPDATE</text>
+
+  <!-- Group 4: Delete (x=576) -->
+  <!-- pg: 3.03ms (h=121, y=209), knex: 3.14ms (h=126, y=204), prisma: 3.62ms (h=145, y=185), sequelize: 3.85ms (h=154, y=176) -->
+  <rect x="576" y="209" width="26" height="121" rx="4" fill="#58a6ff" />
+  <text x="589" y="203" text-anchor="middle" class="value">3.03</text>
+  <rect x="606" y="204" width="26" height="126" rx="4" fill="#3fb950" />
+  <text x="619" y="198" text-anchor="middle" class="value">3.14</text>
+  <rect x="636" y="185" width="26" height="145" rx="4" fill="#a371f7" />
+  <text x="649" y="179" text-anchor="middle" class="value">3.62</text>
+  <rect x="666" y="176" width="26" height="154" rx="4" fill="#d29922" />
+  <text x="679" y="170" text-anchor="middle" class="value">3.85</text>
+  <text x="634" y="356" text-anchor="middle" class="axis-label">DELETE</text>
+</svg>

@@ -1,40 +1,51 @@
 {
-  "name": "",
-  "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "name": "node-perf-tests",
+  "version": "2.0.0",
+  "description": "Reproducible Node.js performance benchmarks comparing password hashing algorithms (PBKDF2, bcrypt, Argon2id, scrypt) and PostgreSQL data-access layers (pg, Knex, Sequelize, Prisma).",
+  "private": true,
+  "type": "module",
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
-    "start": "next start",
-    "lint": "next lint"
+    "bench:hashing": "tsx hashing/benchmark.ts",
+    "bench:orms": "tsx orms/benchmark.ts",
+    "prisma:generate": "prisma generate --schema=orms/prisma/schema.prisma",
+    "db:up": "docker compose up -d",
+    "db:down": "docker compose down -v",
+    "typecheck": "tsc --noEmit"
   },
   "keywords": [
-    "docker",
-    "gui",
-    "nextjs",
-    "minimal"
+    "nodejs",
+    "benchmarks",
+    "performance",
+    "hashing",
+    "argon2",
+    "bcrypt",
+    "pbkdf2",
+    "postgresql",
+    "prisma",
+    "knex",
+    "sequelize"
   ],
   "author": "ba5eem",
-  "license": "ISC",
+  "license": "MIT",
   "dependencies": {
-    "@prisma/client": "^4.13.0",
-    "argon2": "^0.30.3",
-    "bcrypt": "^5.1.0",
-    "express": "^4.18.2",
-    "falcor-express": "^0.1.4",
-    "falcor-router": "^0.8.3",
-    "grpc": "^1.24.11",
-    "knex": "^2.4.2",
-    "odata-v4-server": "^0.2.13",
-    "pg": "^8.10.0",
-    "prisma": "^4.13.0",
-    "sequelize": "^6.31.1",
-    "typeorm": "^0.3.15"
+    "@prisma/client": "^5.22.0",
+    "argon2": "^0.41.1",
+    "bcrypt": "^5.1.1",
+    "dotenv": "^16.4.7",
+    "knex": "^3.1.0",
+    "pg": "^8.13.1",
+    "sequelize": "^6.37.5"
   },
   "devDependencies": {
-    "@types/node": "18.16.3",
-    "@types/react": "18.2.0",
-    "typescript": "5.0.4"
+    "@types/bcrypt": "^5.0.2",
+    "@types/node": "^22.10.0",
+    "@types/pg": "^8.11.10",
+    "prisma": "^5.22.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2"
+  },
+  "allowScripts": {
+    "bcrypt@5.1.1": true,
+    "argon2@0.41.1": true
   }
 }
